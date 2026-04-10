@@ -16,4 +16,6 @@ urlpatterns = [
     path('api/', include('accounts.urls')),
     path("api/invoices/", include("invoices.urls")),
     path('invoice/<int:invoice_id>/pdf/', invoice_pdf_view),
+    path('api/', include('salesorder.urls')),
+    path('api/', include('purchaseorder.urls')),
 ]
