@@ -2,7 +2,7 @@ from decimal import Decimal
 from django.db import models
 from django.utils import timezone
 from accounts.models import Customer
-from invoices.models.items import Item
+from invoices.models import Item
 
 
 class Quotation(models.Model):

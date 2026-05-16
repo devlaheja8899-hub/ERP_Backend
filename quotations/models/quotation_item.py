@@ -1,7 +1,7 @@
 from decimal import Decimal
 from django.db import models
 from .quotation import Quotation
-from invoices.models.items import Item
+from invoices.models import Item
 
 
 class QuotationItem(models.Model):

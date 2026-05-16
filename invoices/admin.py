@@ -1,62 +1,72 @@
 from django.contrib import admin
-from invoices.models import Invoice, InvoiceItem
-from invoices.models.items import Item
+from .models import Company, Item, Invoice, InvoiceItem
 
 
-# =========================
-# ITEM MASTER
-# =========================
-@admin.register(Item)
-class ItemAdmin(admin.ModelAdmin):
-    search_fields = ('item_name', 'manufacturer_part_number')
-    list_display = ('item_id', 'item_name', 'stock_quantity')
-
-
-# =========================
-# INVOICE ITEM INLINE
-# =========================
 class InvoiceItemInline(admin.TabularInline):
     model = InvoiceItem
     extra = 1
-    autocomplete_fields = ['item']
-
-    def has_add_permission(self, request, obj=None):
-        if obj is None:
-            return True
-        return obj.status == 'DRAFT'
-
-    def has_change_permission(self, request, obj=None):
-        if obj is None:
-            return True
-        return obj.status == 'DRAFT'
-
-    def has_delete_permission(self, request, obj=None):
-        if obj is None:
-            return True
-        return obj.status == 'DRAFT'
+    readonly_fields = ("amount", "tax_amount", "total_amount_with_gst")
 
 
-# =========================
-# INVOICE ADMIN
-# =========================
+@admin.register(Company)
+class CompanyAdmin(admin.ModelAdmin):
+    list_display = ("company_name", "gst_no", "state_name", "contact_no", "email")
+    search_fields = ("company_name", "gst_no", "email")
+
+
+@admin.register(Item)
+class ItemAdmin(admin.ModelAdmin):
+    list_display = (
+        "item_id",
+        "item_name",
+        "manufacturer_part_number",
+        "manufacturer_name",
+        "category",
+        "stock_quantity",
+        "hsn_code",
+    )
+    search_fields = (
+        "item_id",
+        "item_name",
+        "manufacturer_part_number",
+        "manufacturer_name",
+        "hsn_code",
+    )
+    list_filter = ("category", "sales_unit")
+
+
 @admin.register(Invoice)
 class InvoiceAdmin(admin.ModelAdmin):
     list_display = (
-        'invoice_no',
-        'customer',
-        'status',
-        'taxable_value',
-        'gst_amount',
-        'grand_total',
+        "invoice_no",
+        "buyer_name",
+        "invoice_date",
+        "due_date",
+        "grand_total",
+        "mode_of_payment",
     )
-
-    readonly_fields = ('invoice_no', 'created_at')
+    search_fields = ("invoice_no", "buyer_name", "buyer_gst_no", "customer_po_no")
+    list_filter = ("invoice_date", "mode_of_payment", "buyer_state_name")
+    readonly_fields = (
+        "invoice_no",
+        "taxable_value",
+        "tax_amount",
+        "round_off",
+        "grand_total",
+        "amount_in_words",
+    )
     inlines = [InvoiceItemInline]
 
-    def get_readonly_fields(self, request, obj=None):
-        if obj and obj.status != 'DRAFT':
-            return [f.name for f in self.model._meta.fields]
-        return self.readonly_fields
 
-    def has_delete_permission(self, request, obj=None):
-        return False  # NEVER delete invoices
+@admin.register(InvoiceItem)
+class InvoiceItemAdmin(admin.ModelAdmin):
+    list_display = (
+        "invoice",
+        "sno",
+        "item",
+        "quantity",
+        "rate",
+        "amount",
+        "tax_amount",
+        "total_amount_with_gst",
+    )

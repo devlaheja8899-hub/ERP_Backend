@@ -1,0 +1,32 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Run Django",
+            "type": "shell",
+            "command": "python manage.py runserver",
+            "isBackground": true,
+            "problemMatcher": [],
+            "presentation": { "group": "Erp_Backend" }
+        },
+        {
+            "label": "Run React",
+            "type": "shell",
+            "command": "npm start",
+            "options": {
+                "cwd": "${workspaceFolder}/frontend" // Adjust if your React app is in a different folder
+            },
+            "isBackground": true,
+            "problemMatcher": [],
+            "presentation": { "group": "frontend" }
+        },
+        {
+            "label": "Run Both Servers",
+            "dependsOn": ["Run Django", "Run React"],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        }
+    ]
+}

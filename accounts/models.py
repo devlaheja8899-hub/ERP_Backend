@@ -3,12 +3,12 @@ from django.db import models
 
 class Company(models.Model):
     name = models.CharField(max_length=200)
-    logo = models.ImageField(upload_to='company_logos/', blank=True, null=True)
+  #  logo = models.ImageField(upload_to='company_logos/', blank=True, null=True)
     address = models.TextField()
     gst_no = models.CharField(max_length=20)
     state_name = models.CharField(max_length=100)
     state_code = models.CharField(max_length=10)
-    cin_no = models.CharField(max_length=50, blank=True, null=True)
+ #   cin_no = models.CharField(max_length=50, blank=True, null=True)
     email = models.EmailField()
     contact_no = models.CharField(max_length=15)
     pan_no = models.CharField(max_length=20)

@@ -16,7 +16,7 @@ def custom_exception_handler(exc, context):
         
         # Get the detail message
         detail = response.data.get('detail', 'An error occurred')
-        
+        print("ERROR:", detail)
         # Map common status codes to appropriate messages
         if status_code == 401:
             return APIResponse.unauthorized(message=str(detail))

@@ -4,12 +4,13 @@ from rest_framework.permissions import IsAuthenticated
 from .models import Quotation, QuotationItem
 from .serializers import QuotationSerializer, QuotationItemSerializer
 from core.response_handler import APIResponse
-
+from rest_framework.parsers import JSONParser
 
 class QuotationViewSet(viewsets.ModelViewSet):
     queryset = Quotation.objects.all()
     serializer_class = QuotationSerializer
     permission_classes = [IsAuthenticated]
+    parser_classes = [JSONParser]
 
     def create(self, request, *args, **kwargs):
         try:
@@ -93,6 +94,8 @@ class QuotationItemViewSet(viewsets.ModelViewSet):
     queryset = QuotationItem.objects.all()
     serializer_class = QuotationItemSerializer
     permission_classes = [IsAuthenticated]
+
+    parser_classes = [JSONParser]
 
     def create(self, request, *args, **kwargs):
         try:
