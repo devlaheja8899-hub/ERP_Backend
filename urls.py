@@ -24,6 +24,7 @@ urlpatterns = [
     path('api/', include('purchaseorder.urls')),
     path('api/', include('supplier_quotations.urls')),
     path("api/stock-summary/", include("stocksummary.urls")),
+    path("api/", include("movementanalysis.urls")),
 ]
 
 if settings.DEBUG:

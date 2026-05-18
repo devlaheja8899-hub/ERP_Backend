@@ -49,6 +49,7 @@ INSTALLED_APPS = [
     'purchaseorder',
     'supplier_quotations',
     'stocksummary',
+    'movementanalysis',
 ]
 
 MIDDLEWARE = [
