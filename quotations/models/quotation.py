@@ -36,6 +36,9 @@ class Quotation(models.Model):
     contact_person = models.CharField(max_length=255)
     customer_email = models.EmailField()
     customer_phone = models.CharField(max_length=20)
+    state = models.CharField(max_length=100, null=True, blank=True)
+    pan = models.CharField(max_length=20, null=True, blank=True)
+    gstin = models.CharField(max_length=30, null=True, blank=True)
 
     inquiry_source = models.CharField(
         max_length=20,
